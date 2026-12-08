@@ -117,7 +117,8 @@ enum ImageNormalizer {
         }
     }
 
-    /// Screenshot automation: the glyph's centre line as dot strokes in canvas coordinates.
+    #if DEBUG
+    /// Screenshot automation (Debug builds only): the glyph's centre line as dot strokes.
     static func demoStrokes(for text: String, canvasSide: CGFloat) -> [[CGPoint]] {
         let font = UIFont(name: "MyanmarSangamMN", size: 300) ?? UIFont.systemFont(ofSize: 300)
         guard let alpha = Self.alpha(fromGlyph: text, font: font) else { return [] }
@@ -133,6 +134,7 @@ enum ImageNormalizer {
         }
         return strokes
     }
+    #endif
 
     /// Zhang–Suen thinning on a binary image (true = ink), in place.
     private static func thin(_ img: inout [Bool], size n: Int) {

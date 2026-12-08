@@ -50,12 +50,14 @@ struct PracticeView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             model.play(letter)
-            // Screenshot automation: `-demoDraw YES` writes the letter and checks it.
+            #if DEBUG
+            // Screenshot automation (Debug builds only): `-demoDraw YES` writes the letter and checks it.
             if AppModel.isDemo, UserDefaults.standard.bool(forKey: "demoDraw"), strokes.isEmpty {
                 let side = min(UIScreen.main.bounds.width, Theme.maxWidth) - 48
                 strokes = ImageNormalizer.demoStrokes(for: letter.char, canvasSide: side)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { Task { await check() } }
             }
+            #endif
         }
         .sheet(item: $result) { r in
             ResultSheet(result: r.result,

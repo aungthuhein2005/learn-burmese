@@ -1,5 +1,5 @@
 # Captures App Store screenshots on iPhone 6.9" and iPad 13" simulators using the app's
-# demo mode (launch arguments only), then adds captions with scripts/make_screenshots.py.
+# demo mode (launch arguments; compiled into Debug builds only, never App Store builds), then adds captions with scripts/make_screenshots.py.
 # Run by hand: Actions > App Store screenshots. Download the "app-store-screenshots" artifact.
 name: App Store screenshots
 
@@ -39,7 +39,7 @@ jobs:
           brew install xcodegen
           xcodegen generate
           set -o pipefail
-          xcodebuild -project KaGyi.xcodeproj -scheme KaGyi -configuration Release \
+          xcodebuild -project KaGyi.xcodeproj -scheme KaGyi -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 20
 

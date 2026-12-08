@@ -113,12 +113,17 @@ final class AppModel: ObservableObject {
         return Dictionary(uniqueKeysWithValues: d.compactMap { k, v in Int(k).map { ($0, v) } })
     }
 
-    /// Demo mode for App Store screenshots, only via launch argument `-demo YES`.
-    /// Shows sample progress and never saves.
+    #if DEBUG
+    /// Screenshot automation, compiled into Debug builds only (never in App Store builds):
+    /// launch argument `-demo YES` shows sample progress and never saves.
     static let isDemo = UserDefaults.standard.bool(forKey: "demo")
+    #else
+    static let isDemo = false
+    #endif
 
     private func loadProgress() {
         let ud = UserDefaults.standard
+        #if DEBUG
         if Self.isDemo {
             for (n, l) in Alphabet.letters.prefix(22).enumerated() {
                 bestStars[l.index] = n % 4 == 3 ? 2 : 3
@@ -130,6 +135,7 @@ final class AppModel: ObservableObject {
             })
             return
         }
+        #endif
         bestStars = Self.decode(ud.dictionary(forKey: starsKey))
         lastStars = Self.decode(ud.dictionary(forKey: "lastStars"))
         lifetimeStars = ud.integer(forKey: "lifetimeStars")
