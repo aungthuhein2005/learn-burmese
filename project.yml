@@ -7,11 +7,10 @@ options:
   createIntermediateGroups: true
 
 packages:
-  onnxruntime:
-    url: https://github.com/microsoft/onnxruntime-swift-package-manager
-    # Pinned: 1.20.0 ships a static library (linked into the app, nothing to sign).
-    # 1.24.x ships a dynamic framework that fails App Store signature validation.
-    exactVersion: 1.20.0
+  # Local copy of the ONNX Runtime Swift package; see Packages/OnnxRuntime/Package.swift.
+  # The runtime itself is fetched by scripts/fetch_onnxruntime.sh before building.
+  OnnxRuntime:
+    path: Packages/OnnxRuntime
 
 settings:
   base:
@@ -26,7 +25,7 @@ targets:
     sources:
       - path: KaGyi
     dependencies:
-      - package: onnxruntime
+      - package: OnnxRuntime
         product: onnxruntime
     info:
       path: KaGyi/Info.plist

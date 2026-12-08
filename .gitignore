@@ -18,3 +18,6 @@ __pycache__/
 
 # Azure Speech key (local only)
 .azure-speech.env
+
+# Downloaded by scripts/fetch_onnxruntime.sh
+Packages/OnnxRuntime/onnxruntime.xcframework/

@@ -35,6 +35,7 @@ jobs:
 
       - name: Build for simulator (Release)
         run: |
+          bash scripts/fetch_onnxruntime.sh
           brew install xcodegen
           xcodegen generate
           set -o pipefail

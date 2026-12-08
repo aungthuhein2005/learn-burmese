@@ -24,6 +24,7 @@ jobs:
           xcode-version: latest-stable
       - name: Generate Xcode project
         run: |
+          bash scripts/fetch_onnxruntime.sh
           brew install xcodegen
           xcodegen generate
       - name: Build for simulator
@@ -120,6 +121,7 @@ jobs:
 
       - name: Generate Xcode project
         run: |
+          bash scripts/fetch_onnxruntime.sh
           brew install xcodegen
           xcodegen generate
 
